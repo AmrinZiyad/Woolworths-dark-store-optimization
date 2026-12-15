@@ -1,20 +1,25 @@
-# Woolworths Dark Store Shelf Planner
+# 🏬 Woolworths Dark Store Shelf Planner
 A retail basket-analysis and warehouse optimization project using 8,900+  Woolworths transaction line items to identify which grocery categories are bought together  and translate those signals into an interactive Dark Store Floor Planner that minimizes picker travel time.
 
+## 🔗 Live Interactive Deliverables
+- 🗺️ [Launch Dark Store Floor Planner](YOUR_PAGES_URL/Woolies_dark_stores_shelf_planner_-_app.html): drag-and-drop aisle layout planner with live Togetherness Score and product search
+- 📊 [Launch Category Correlation Matrix](YOUR_PAGES_URL/Woolies_dark_stores_shelf_planner_-_correlation_matrix.html): interactive 10×10 Pearson correlation heatmap
+- 📗 [Excel Analysis & Dataset](Woolies_dark_stores_shelf_planner_-_Data.xlsx): included in this repository (order log, customer-category spend pivot table, and correlation calculations)
 
-## Why This Project Exists
+
+## 📌 Why This Project Exists
 A dark store is a fulfilment-only micro-warehouse with no walk-in customers. Pickers (or robots) travel through the store to assemble each online order, and every extra aisle visit adds labour cost and slows the delivery promise. If two products are often bought by the same customers, shelving them close together shortens the pick path. This is the same logic supermarkets have long used for retail layouts, applied here to a warehouse.
 
 **The question this project answers:** based on the order data, which product categories should share a shelf or aisle?
 
-## Dataset
+## 📊 Dataset
 - ~8,900 order lines, ~2,000 orders, 100 customers
 - 10 categories (Milk, Bread, Eggs, Pasta, Pasta Sauce, Nachos, Salsa, Diapers, Wet Wipes, Chocolates) and 25 products
 - Fields: `order_id`, `cust_id`, `customer_name`, `product_name`, `product_category`, `quantity`, `unit_price`
 - Spend = quantity × unit_price
 - The data is synthetic, generated to resemble real basket behaviour, not real customer transactions.
 
-## Methodology
+## 🔬 Methodology
 1. **Prepared the data** and calculated spend per order line.
 2. **Built a pivot table** summing each customer's total spend per category (customer × category matrix).
 3. **Calculated Pearson correlations** for every category pair, testing whether customers who spend more on category A also tend to spend more on category B.
@@ -24,8 +29,8 @@ A dark store is a fulfilment-only micro-warehouse with no walk-in customers. Pic
 
 **Note:** this measures correlation in customer-level spend across categories, not literal same-basket co-occurrence. It is a reasonable proxy for shared purchase behaviour and a simple starting point.
 
-## Key Findings
 
+## 🏆 Key Findings
 | Category pair | Correlation | Interpretation |
 |---|---|---|
 | Pasta and Pasta Sauce | 0.96 | Very strong. Near-universal pairing and the clearest adjacency candidate |
@@ -38,7 +43,7 @@ A dark store is a fulfilment-only micro-warehouse with no walk-in customers. Pic
 | Nachos and Salsa | 0.48 | Moderate. Snack-night pairing |
 
 
-**Seeded aisle layout (from clustering):**
+## 🗂️ Seeded Aisle Layout (From Clustering)
 1. Milk, Bread, Eggs (everyday essentials)
 2. Pasta, Pasta Sauce
 3. Nachos, Salsa
@@ -46,21 +51,22 @@ A dark store is a fulfilment-only micro-warehouse with no walk-in customers. Pic
 
 Pasta and Pasta Sauce stay in their own aisle because their correlation with Milk, Bread and Eggs is close to zero. They are bought together, but not with the essentials.
 
-## Togetherness Score
+
+## 📐 Togetherness Score
 ```
 Score = ((average correlation of all category pairs sharing an aisle + 1) / 2) x 100
 ```
 
 The score recalculates after every drag and drop. The seeded layout scores about 85 / 100, giving users a benchmark to compare their own arrangements against.
 
-## Limitations
+## ⚠️ Limitations
 - Correlation is measured on customer-level spend, not basket-level co-occurrence.
 - With 100 customers and 10 categories, results are indicative, not conclusive.
 - No picking or walking-time data was available, so time savings are not measured.
 - Correlation does not prove causation.
 - The data is synthetic, so real-world patterns may differ.
 
-## Tools
-Excel (pivot tables, CORREL / Analysis ToolPak) · Pearson correlation · hierarchical clustering · 
+## 🛠️ Tools & Techniques
+Excel (pivot tables, CORREL / Analysis ToolPak) · Pearson correlation · hierarchical clustering 
 
 
