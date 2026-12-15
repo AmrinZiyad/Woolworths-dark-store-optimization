@@ -20,12 +20,12 @@ A dark store is a fulfilment-only micro-warehouse with no walk-in customers. Pic
 - The data is synthetic, generated to resemble real basket behaviour, not real customer transactions.
 
 ## 🔬 Methodology
-1. **Prepared the data** and calculated spend per order line.
-2. **Built a pivot table** summing each customer's total spend per category (customer × category matrix).
-3. **Calculated Pearson correlations** for every category pair, testing whether customers who spend more on category A also tend to spend more on category B.
-4. **Visualised the matrix** as an interactive heatmap.
-5. **Grouped categories into aisles** with average-linkage hierarchical clustering, merging while the average correlation stayed at or above 0.4.
-6. **Built an interactive floor planner** with drag-and-drop aisles, a live togetherness score and product search.
+1. **Data Preparation**: Cleaned order-line records and calculated line-item spend (quantity × unit_price).
+2. **Customer × Category Matrix**: Built an Excel Pivot Table summing each customer's total spend per category (100 × 10 matrix).
+3. **Calculated Pearson correlations**: for every category pair, testing whether customers who spend more on category A also tend to spend more on category B.
+4. **Heatmap Visualisation**: Built an interactive correlation matrix to highlight positive co-purchase clusters.
+5. **Hierarchical Clustering**: Grouped categories into aisles using average-linkage hierarchical clustering, merging clusters while average pairwise correlation stayed at or above 0.40.
+6. **Built an interactive floor planner**: with drag-and-drop aisles, a live togetherness score and product search.
 
 **Note:** this measures correlation in customer-level spend across categories, not literal same-basket co-occurrence. It is a reasonable proxy for shared purchase behaviour and a simple starting point.
 
