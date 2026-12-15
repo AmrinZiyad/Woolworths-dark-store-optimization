@@ -7,12 +7,14 @@ A dark store is a fulfilment-only micro-warehouse with no walk-in customers. Pic
 
 **The question this project answers:** based on the order data, which product categories should share a shelf or aisle?
 
+ 
 ## 📊 Dataset
 - ~8,900 order lines, ~2,000 orders, 100 customers
 - 10 categories (Milk, Bread, Eggs, Pasta, Pasta Sauce, Nachos, Salsa, Diapers, Wet Wipes, Chocolates) and 25 products
 - Fields: `order_id`, `cust_id`, `customer_name`, `product_name`, `product_category`, `quantity`, `unit_price`
 - Spend = quantity × unit_price
 - The data is synthetic, generated to resemble real basket behaviour, not real customer transactions.
+
 
 ## 🔬 Methodology
 1. **Data Preparation**: Cleaned order-line records and calculated line-item spend (quantity × unit_price).
@@ -54,6 +56,7 @@ Score = ((average correlation of all category pairs sharing an aisle + 1) / 2) x
 
 The score recalculates after every drag and drop. The seeded layout scores about 85 / 100, giving users a benchmark to compare their own arrangements against.
 
+
 ## ⚠️ Limitations
 - Correlation is measured on customer-level spend, not basket-level co-occurrence.
 - With 100 customers and 10 categories, results are indicative, not conclusive.
@@ -61,7 +64,8 @@ The score recalculates after every drag and drop. The seeded layout scores about
 - Correlation does not prove causation.
 - The data is synthetic, so real-world patterns may differ.
 
+
 ## 🛠️ Tools & Techniques
-Excel (pivot tables, CORREL / Analysis ToolPak) · Pearson correlation · hierarchical clustering 
+Excel (pivot tables, CORREL / Analysis ToolPak) · Pearson correlation · Hierarchical Clustering 
 
 
