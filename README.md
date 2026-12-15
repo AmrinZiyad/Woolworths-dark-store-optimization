@@ -2,7 +2,7 @@
 A retail basket-analysis and warehouse optimization project using 8,900+  Woolworths transaction line items to identify which grocery categories are bought together  and translate those signals into an interactive Dark Store Floor Planner that minimizes picker travel time.
 
 ## 🔗 Live Interactive Deliverables
-- 🗺️ [Launch Dark Store Floor Planner](https://github.io): drag-and-drop aisle layout planner with live Togetherness Score and product search
+- 🗺️ [Launch Dark Store Floor Planner https:// amrinziyad.github.io/Woolworths-dark-store-optimization/Woolies_dark_stores_shelf_planner_-_app.html : drag-and-drop aisle layout planner with live Togetherness Score and product search
 - 📊 [Launch Category Correlation Matrix](https://github.io): interactive 10×10 Pearson correlation heatmap
 - 📗 [Excel Analysis & Dataset](Woolies_dark_stores_shelf_planner_-_Data.xlsx): included in this repository (order log, customer-category spend pivot table, and correlation calculations)
 
