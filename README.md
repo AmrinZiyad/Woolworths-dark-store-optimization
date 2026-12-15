@@ -13,3 +13,54 @@ A dark store is a fulfilment-only micro-warehouse with no walk-in customers. Pic
 - Fields: `order_id`, `cust_id`, `customer_name`, `product_name`, `product_category`, `quantity`, `unit_price`
 - Spend = quantity × unit_price
 - The data is synthetic, generated to resemble real basket behaviour, not real customer transactions.
+
+## Methodology
+1. **Prepared the data** and calculated spend per order line.
+2. **Built a pivot table** summing each customer's total spend per category (customer × category matrix).
+3. **Calculated Pearson correlations** for every category pair, testing whether customers who spend more on category A also tend to spend more on category B.
+4. **Visualised the matrix** as an interactive heatmap.
+5. **Grouped categories into aisles** with average-linkage hierarchical clustering, merging while the average correlation stayed at or above 0.4.
+6. **Built an interactive floor planner** with drag-and-drop aisles, a live togetherness score and product search.
+
+**Note:** this measures correlation in customer-level spend across categories, not literal same-basket co-occurrence. It is a reasonable proxy for shared purchase behaviour and a simple starting point.
+
+## Key Findings
+
+| Category pair | Correlation | Interpretation |
+|---|---|---|
+| Pasta and Pasta Sauce | 0.96 | Very strong. Near-universal pairing and the clearest adjacency candidate |
+| Milk and Eggs | 0.79 | Strong. Breakfast and baking basket |
+| Wet Wipes and Chocolates | 0.78 | Strong. Likely a "parent shop" basket pattern |
+| Milk and Bread | 0.76 | Strong. Staple grocery run |
+| Diapers and Wet Wipes | 0.70 | Strong. Baby-care bundle |
+| Eggs and Bread | 0.61 | Moderate to strong |
+| Diapers and Chocolates | 0.58 | Moderate. Same parent-shop pattern |
+| Nachos and Salsa | 0.48 | Moderate. Snack-night pairing |
+
+
+**Seeded aisle layout (from clustering):**
+1. Milk, Bread, Eggs (everyday essentials)
+2. Pasta, Pasta Sauce
+3. Nachos, Salsa
+4. Diapers, Wet Wipes, Chocolates (family shop)
+
+Pasta and Pasta Sauce stay in their own aisle because their correlation with Milk, Bread and Eggs is close to zero. They are bought together, but not with the essentials.
+
+## Togetherness Score
+```
+Score = ((average correlation of all category pairs sharing an aisle + 1) / 2) x 100
+```
+
+The score recalculates after every drag and drop. The seeded layout scores about 85 / 100, giving users a benchmark to compare their own arrangements against.
+
+## Limitations
+- Correlation is measured on customer-level spend, not basket-level co-occurrence.
+- With 100 customers and 10 categories, results are indicative, not conclusive.
+- No picking or walking-time data was available, so time savings are not measured.
+- Correlation does not prove causation.
+- The data is synthetic, so real-world patterns may differ.
+
+## Tools
+Excel (pivot tables, CORREL / Analysis ToolPak) · Pearson correlation · hierarchical clustering · 
+
+
